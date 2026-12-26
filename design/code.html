@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roshan Rooftop Solar - Karachi, Pakistan</title>
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepNavy: '#0F2A3D',
+            solarAmber: '#F5A623',
+            burntAmber: '#D98E0F',
+            warmSand: '#FFF8EE',
+            pureWhite: '#FFFFFF',
+            charcoal: '#1E2A33',
+            slateGrey: '#5B6B76',
+            sandLine: '#E8DCC8',
+            offWhite: '#F7F3EC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Poppins', 'sans-serif'],
+          },
+          maxWidth: {
+            content: '1120px',
+          },
+          boxShadow: {
+            softCard: '0 4px 20px -2px rgba(15, 42, 61, 0.05)',
+            glowHero: '0 0 100px -10px rgba(245, 166, 35, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFF8EE;
+      color: #1E2A33;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Poppins', sans-serif;
+    }
+    :focus-visible {
+      outline: 2px solid #F5A623 !important;
+      outline-offset: 3px !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-solarAmber selection:text-deepNavy">
+
+  <!-- 1. HEADER (Sticky, Deep Navy background) -->
+  <header class="sticky top-0 z-50 bg-deepNavy text-offWhite border-b border-sandLine/20 transition-all duration-200">
+    <div class="max-w-content mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo: small solid amber circle (sun) followed by "Roshan Solar" -->
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none" aria-label="Roshan Solar Home">
+        <span class="w-4 h-4 rounded-full bg-solarAmber shadow-[0_0_12px_rgba(245,166,35,0.8)] inline-block transition-transform duration-300 group-hover:scale-125"></span>
+        <span class="font-heading font-bold text-xl tracking-tight text-offWhite group-hover:text-solarAmber transition-colors">Roshan Solar</span>
+      </a>
+
+      <!-- Desktop Nav links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-offWhite/90">
+        <a href="#why-solar" class="hover:text-solarAmber transition-colors">Why Solar</a>
+        <a href="#services" class="hover:text-solarAmber transition-colors">Services</a>
+        <a href="#how-it-works" class="hover:text-solarAmber transition-colors">How It Works</a>
+        <a href="#why-us" class="hover:text-solarAmber transition-colors">Why Us</a>
+        <a href="#faq" class="hover:text-solarAmber transition-colors">FAQ</a>
+        <a href="#contact" class="hover:text-solarAmber transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop Header CTA: amber pill button, navy text -->
+      <div class="hidden md:flex items-center">
+        <a href="mailto:hello@roshansolar.example.com" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-solarAmber text-deepNavy font-semibold text-sm hover:bg-burntAmber transition-all duration-200 active:scale-95 shadow-sm">
+          Email Us
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <div class="flex md:hidden items-center">
+        <button id="mobile-menu-btn" type="button" class="text-offWhite hover:text-solarAmber p-2 rounded-lg focus:outline-none" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Menu (Collapsed by default) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-deepNavy border-t border-sandLine/20 px-6 py-6 space-y-4">
+      <nav class="flex flex-col space-y-4 text-base font-medium text-offWhite">
+        <a href="#why-solar" class="hover:text-solarAmber py-1 mobile-link">Why Solar</a>
+        <a href="#services" class="hover:text-solarAmber py-1 mobile-link">Services</a>
+        <a href="#how-it-works" class="hover:text-solarAmber py-1 mobile-link">How It Works</a>
+        <a href="#why-us" class="hover:text-solarAmber py-1 mobile-link">Why Us</a>
+        <a href="#faq" class="hover:text-solarAmber py-1 mobile-link">FAQ</a>
+        <a href="#contact" class="hover:text-solarAmber py-1 mobile-link">Contact</a>
+      </nav>
+      <div class="pt-4 border-t border-sandLine/15">
+        <a href="mailto:hello@roshansolar.example.com" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-full bg-solarAmber text-deepNavy font-semibold text-base hover:bg-burntAmber transition-colors shadow-sm">
+          Email Us
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION (Deep Navy background with soft amber radial glow in one corner, Off-white text) -->
+    <section id="hero" class="relative overflow-hidden bg-deepNavy text-offWhite pt-14 pb-20 md:py-28">
+      <!-- Soft Amber Radial Glow in top right corner -->
+      <div class="pointer-events-none absolute -top-40 -right-40 w-96 md:w-[620px] h-96 md:h-[620px] bg-solarAmber/20 rounded-full blur-3xl"></div>
+      
+      <div class="max-w-content mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-14">
+          
+          <!-- Left Text Block (~60% width) -->
+          <div class="w-full lg:w-[60%] text-left">
+            <span class="inline-block text-xs md:text-sm font-semibold tracking-wider text-solarAmber uppercase mb-4">
+              Rooftop solar for Karachi homes and businesses
+            </span>
+            <h1 class="font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[3.4rem] leading-tight md:leading-[1.15] text-offWhite mb-6">
+              Keep the lights on. Bring the bills down.
+            </h1>
+            <p class="text-base sm:text-lg text-offWhite/85 leading-relaxed mb-8 max-w-2xl font-normal">
+              Roshan Rooftop Solar designs and installs solar systems for Karachi rooftops, from family homes to shops, clinics and small factories, so you depend less on the grid and more on the sun.
+            </p>
+            
+            <!-- Side-by-side buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <a href="mailto:hello@roshansolar.example.com" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-solarAmber text-deepNavy font-semibold text-base hover:bg-burntAmber transition-all duration-200 shadow-md text-center">
+                Email us about your rooftop
+              </a>
+              <a href="#how-it-works" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-sandLine/60 text-offWhite font-semibold text-base hover:bg-white/10 hover:border-sandLine transition-all duration-200 text-center">
+                See how it works
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Abstract Graphic (Sun above rooftop with solar panels, geometric vector style) -->
+          <div class="w-full lg:w-[40%] flex justify-center lg:justify-end">
+            <div class="w-full max-w-[340px] sm:max-w-[380px] lg:max-w-full">
+              <svg viewBox="0 0 420 380" class="w-full h-auto drop-shadow-xl" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Abstract illustration of solar sun and rooftop">
+                <!-- Soft Glow behind Sun -->
+                <circle cx="270" cy="110" r="80" fill="#F5A623" fill-opacity="0.15" />
+                
+                <!-- Radiant Sun geometric rays -->
+                <line x1="270" y1="18" x2="270" y2="42" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+                <line x1="335" y1="45" x2="318" y2="62" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+                <line x1="362" y1="110" x2="338" y2="110" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+                <line x1="335" y1="175" x2="318" y2="158" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+                <line x1="205" y1="45" x2="222" y2="62" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+                <line x1="178" y1="110" x2="202" y2="110" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Golden Solar Sun Circle -->
+                <circle cx="270" cy="110" r="46" fill="#F5A623" />
+                <circle cx="270" cy="110" r="40" fill="#F7B742" />
+
+                <!-- Stylized Rooftop Base -->
+                <path d="M40 290L210 160L380 290H40Z" fill="#15364D" stroke="#E8DCC8" stroke-width="2" stroke-linejoin="round"/>
+                <!-- Building Wall under eaves -->
+                <rect x="70" y="290" width="280" height="70" fill="#0A1D2B" stroke="#E8DCC8" stroke-width="2" />
+                
+                <!-- Simple Architectural Lines on building -->
+                <line x1="120" y1="290" x2="120" y2="360" stroke="#E8DCC8" stroke-opacity="0.3" stroke-width="1.5" />
+                <line x1="210" y1="290" x2="210" y2="360" stroke="#E8DCC8" stroke-opacity="0.3" stroke-width="1.5" />
+                <line x1="300" y1="290" x2="300" y2="360" stroke="#E8DCC8" stroke-opacity="0.3" stroke-width="1.5" />
+
+                <!-- Left Solar Panel Array on Roof -->
+                <polygon points="110,270 170,225 200,225 140,270" fill="#0F2A3D" stroke="#F5A623" stroke-width="2" />
+                <line x1="140" y1="247" x2="170" y2="247" stroke="#F5A623" stroke-opacity="0.7" stroke-width="1.5"/>
+                <line x1="125" y1="258" x2="185" y2="236" stroke="#F5A623" stroke-opacity="0.7" stroke-width="1.5"/>
+
+                <!-- Right Solar Panel Array on Roof -->
+                <polygon points="220,225 250,225 310,270 280,270" fill="#0F2A3D" stroke="#F5A623" stroke-width="2" />
+                <line x1="250" y1="247" x2="280" y2="247" stroke="#F5A623" stroke-opacity="0.7" stroke-width="1.5"/>
+                <line x1="235" y1="236" x2="295" y2="258" stroke="#F5A623" stroke-opacity="0.7" stroke-width="1.5"/>
+
+                <!-- Floating Sunlight Beams -->
+                <line x1="250" y1="165" x2="210" y2="210" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" />
+                <line x1="270" y1="165" x2="260" y2="210" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" />
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEM / BENEFIT STRIP (Warm Sand background) -->
+    <section id="why-solar" class="py-20 md:py-24 bg-warmSand">
+      <div class="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Centred H2 -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-deepNavy tracking-tight">
+            Why Karachi is switching to solar
+          </h2>
+        </div>
+
+        <!-- 3 Equal Cards in a Row (stacked on mobile) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Card 1 -->
+          <div class="bg-pureWhite rounded-xl border border-sandLine p-8 shadow-softCard flex flex-col items-start transition-all hover:translate-y-[-2px] duration-200">
+            <!-- Icon 1: Battery / Power -->
+            <div class="w-12 h-12 rounded-lg bg-warmSand border border-sandLine flex items-center justify-center mb-6 text-solarAmber">
+              <svg class="w-6 h-6 stroke-solarAmber" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="16" height="12" rx="2"/>
+                <line x1="22" y1="11" x2="22" y2="15"/>
+                <path d="M10 10l-2 3h4l-2 3"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-xl text-deepNavy mb-3">Power through load-shedding.</h3>
+            <p class="text-slateGrey leading-relaxed text-sm md:text-base">
+              Pair your panels with battery backup so lights, fans and essentials keep running when the grid goes down.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-pureWhite rounded-xl border border-sandLine p-8 shadow-softCard flex flex-col items-start transition-all hover:translate-y-[-2px] duration-200">
+            <!-- Icon 2: Bill / Savings line icon -->
+            <div class="w-12 h-12 rounded-lg bg-warmSand border border-sandLine flex items-center justify-center mb-6 text-solarAmber">
+              <svg class="w-6 h-6 stroke-solarAmber" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="12" y2="17"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-xl text-deepNavy mb-3">Lower monthly bills.</h3>
+            <p class="text-slateGrey leading-relaxed text-sm md:text-base">
+              Generate your own electricity during the day and buy less from the grid.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-pureWhite rounded-xl border border-sandLine p-8 shadow-softCard flex flex-col items-start transition-all hover:translate-y-[-2px] duration-200">
+            <!-- Icon 3: Sun / Radiant -->
+            <div class="w-12 h-12 rounded-lg bg-warmSand border border-sandLine flex items-center justify-center mb-6 text-solarAmber">
+              <svg class="w-6 h-6 stroke-solarAmber" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <line x1="12" y1="2" x2="12" y2="4"/>
+                <line x1="12" y1="20" x2="12" y2="22"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="2" y1="12" x2="4" y2="12"/>
+                <line x1="20" y1="12" x2="22" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-xl text-deepNavy mb-3">Put the sunshine to work.</h3>
+            <p class="text-slateGrey leading-relaxed text-sm md:text-base">
+              Karachi gets strong sunlight for much of the year. Your roof can turn it into power instead of just heat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES (White background) -->
+    <section id="services" class="py-20 md:py-24 bg-pureWhite border-y border-sandLine/40">
+      <div class="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Centred H2 and intro line -->
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-deepNavy tracking-tight mb-3">
+            What we do
+          </h2>
+          <p class="text-slateGrey text-base sm:text-lg">
+            Everything you need to go solar, handled by one team.
+          </p>
+        </div>
+
+        <!-- Grid of 5 cards: 3 on top row, 2 centred below (single column on mobile) -->
+        <div class="space-y-6">
+          <!-- Top Row: 3 Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-warmSand/40 rounded-xl border border-sandLine p-8 shadow-softCard flex flex-col items-start transition-all hover:bg-warmSand/70 duration-200">
+              <div class="w-11 h-11 rounded-lg bg-pureWhite border border-sandLine flex items-center justify-center mb-5 text-solarAmber shadow-xs">
+                <svg class="w-5 h-5 stroke-solarAmber" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+              </div>
+              <h3 class="font-heading font-semibold text-lg text-deepNavy mb-2">Home Solar Systems</h3>
+              <p class="text-slateGrey leading-relaxed text-sm">
+                Rooftop systems sized for your household's daily use, designed around your roof's space and direction.
+              </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-warmSand/40 rounded-xl border border-sandLine p-8 shadow-softCard flex flex-col items-start transition-all hover:bg-warmSand/70 duration-200">
+              <div class="w-11 h-11 rounded-lg bg-pureWhite border border-sandLine flex items-center justify-center mb-5 text-solarAmber shadow-xs">
+                <svg class="w-5 h-5 stroke-solarAmber" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+              </div>
+              <h3 class="font-heading font-semibold text-lg text-deepNavy mb-2">Business Solar Systems</h3>
+              <p class="text-slateGrey leading-relaxed text-sm">
+                Solar for shops, clinics, offices and small factories that want lower running costs and fewer interruptions.
+              </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-warmSand/40 rounded-xl border border-sandLine p-8 shadow-softCard flex flex-col items-start transition-all hover:bg-warmSand/70 duration-200">
+              <div class="w-11 h-11 rounded-lg bg-pureWhite border border-sandLine flex items-center justify-center mb-5 text-solarAmber shadow-xs">
+                <svg class="w-5 h-5 stroke-solarAmber" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="1" y="6" width="18" height="12" rx="2"/>
+                  <path d="M23 10v4"/>
+                  <line x1="6" y1="10" x2="6" y2="14"/>
+                  <line x1="10" y1="10" x2="10" y2="14"/>
+                  <line x1="14" y1="10" x2="14" y2="14"/>
+                </svg>
+              </div>
+              <h3 class="font-heading font-semibold text-lg text-deepNavy mb-2">Battery Backup</h3>
+              <p class="text-slateGrey leading-relaxed text-sm">
+                Store solar power for evenings and outages, so your essentials stay on during load-shedding.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom Row: 2 Cards centred on desktop -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            <!-- Card 4 -->
+            <div class="bg-warmSand/40 rounded-xl border border-sandLine p-8 shadow-softCard flex flex-col items-start transition-all hover:bg-warmSand/70 duration-200">
+              <div class="w-11 h-11 rounded-lg bg-pureWhite border border-sandLine flex items-center justify-center mb-5 text-solarAmber shadow-xs">
+                <svg class="w-5 h-5 stroke-solarAmber" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <path d="M9 15l2 2 4-4"/>
+                </svg>
+              </div>
+              <h3 class="font-heading font-semibold text-lg text-deepNavy mb-2">Net-Metering Support</h3>
+              <p class="text-slateGrey leading-relaxed text-sm">
+                We help you prepare and submit the paperwork to connect your system to the grid and get credit for extra power.
+              </p>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="bg-warmSand/40 rounded-xl border border-sandLine p-8 shadow-softCard flex flex-col items-start transition-all hover:bg-warmSand/70 duration-200">
+              <div class="w-11 h-11 rounded-lg bg-pureWhite border border-sandLine flex items-center justify-center mb-5 text-solarAmber shadow-xs">
+                <svg class="w-5 h-5 stroke-solarAmber" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+              </div>
+              <h3 class="font-heading font-semibold text-lg text-deepNavy mb-2">Maintenance &amp; Cleaning</h3>
+              <p class="text-slateGrey leading-relaxed text-sm">
+                Dust and sea air reduce output. We offer cleaning and check-up visits to keep your system performing well.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS (Warm Sand background) -->
+    <section id="how-it-works" class="py-20 md:py-24 bg-warmSand">
+      <div class="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Centred H2 -->
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-deepNavy tracking-tight">
+            How it works
+          </h2>
+        </div>
+
+        <!-- 5 Steps Container -->
+        <!-- Desktop Horizontal Timeline with connecting line -->
+        <div class="relative hidden lg:block">
+          <!-- Continuous Connecting Line -->
+          <div class="absolute top-6 left-12 right-12 h-[2px] bg-sandLine -z-0"></div>
+          
+          <div class="grid grid-cols-5 gap-6 relative z-10">
+            <!-- Step 1 -->
+            <div class="flex flex-col items-center text-center">
+              <div class="w-12 h-12 rounded-full bg-solarAmber text-deepNavy font-heading font-bold text-lg flex items-center justify-center mb-6 shadow-sm border-2 border-warmSand">
+                1
+              </div>
+              <h3 class="font-heading font-semibold text-base text-deepNavy mb-2">Email us.</h3>
+              <p class="text-slateGrey text-xs sm:text-sm leading-relaxed">
+                Tell us your area, property type and what your electricity bills usually look like.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flex flex-col items-center text-center">
+              <div class="w-12 h-12 rounded-full bg-solarAmber text-deepNavy font-heading font-bold text-lg flex items-center justify-center mb-6 shadow-sm border-2 border-warmSand">
+                2
+              </div>
+              <h3 class="font-heading font-semibold text-base text-deepNavy mb-2">Rooftop visit.</h3>
+              <p class="text-slateGrey text-xs sm:text-sm leading-relaxed">
+                We visit to check your roof, shading and electrical setup.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex flex-col items-center text-center">
+              <div class="w-12 h-12 rounded-full bg-solarAmber text-deepNavy font-heading font-bold text-lg flex items-center justify-center mb-6 shadow-sm border-2 border-warmSand">
+                3
+              </div>
+              <h3 class="font-heading font-semibold text-base text-deepNavy mb-2">Design &amp; written quote.</h3>
+              <p class="text-slateGrey text-xs sm:text-sm leading-relaxed">
+                You get a system design and a clear written quote, with no pressure to decide on the spot.
+              </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="flex flex-col items-center text-center">
+              <div class="w-12 h-12 rounded-full bg-solarAmber text-deepNavy font-heading font-bold text-lg flex items-center justify-center mb-6 shadow-sm border-2 border-warmSand">
+                4
+              </div>
+              <h3 class="font-heading font-semibold text-base text-deepNavy mb-2">Installation.</h3>
+              <p class="text-slateGrey text-xs sm:text-sm leading-relaxed">
+                Our team installs your panels, inverter and any batteries, then tests everything.
+              </p>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="flex flex-col items-center text-center">
+              <div class="w-12 h-12 rounded-full bg-solarAmber text-deepNavy font-heading font-bold text-lg flex items-center justify-center mb-6 shadow-sm border-2 border-warmSand">
+                5
+              </div>
+              <h3 class="font-heading font-semibold text-base text-deepNavy mb-2">Net-metering &amp; handover.</h3>
+              <p class="text-slateGrey text-xs sm:text-sm leading-relaxed">
+                We help with net-metering paperwork and show you how to monitor your system.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile & Tablet Vertical Timeline -->
+        <div class="block lg:hidden max-w-md mx-auto relative pl-6 sm:pl-8 space-y-10 border-l-2 border-sandLine ml-4 sm:ml-auto">
+          <!-- Step 1 -->
+          <div class="relative pl-6">
+            <div class="absolute -left-[37px] sm:-left-[45px] top-0 w-10 h-10 rounded-full bg-solarAmber text-deepNavy font-heading font-bold text-base flex items-center justify-center shadow-sm border-2 border-warmSand">
+              1
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-deepNavy mb-1">Email us.</h3>
+            <p class="text-slateGrey text-sm leading-relaxed">
+              Tell us your area, property type and what your electricity bills usually look like.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative pl-6">
+            <div class="absolute -left-[37px] sm:-left-[45px] top-0 w-10 h-10 rounded-full bg-solarAmber text-deepNavy font-heading font-bold text-base flex items-center justify-center shadow-sm border-2 border-warmSand">
+              2
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-deepNavy mb-1">Rooftop visit.</h3>
+            <p class="text-slateGrey text-sm leading-relaxed">
+              We visit to check your roof, shading and electrical setup.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative pl-6">
+            <div class="absolute -left-[37px] sm:-left-[45px] top-0 w-10 h-10 rounded-full bg-solarAmber text-deepNavy font-heading font-bold text-base flex items-center justify-center shadow-sm border-2 border-warmSand">
+              3
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-deepNavy mb-1">Design &amp; written quote.</h3>
+            <p class="text-slateGrey text-sm leading-relaxed">
+              You get a system design and a clear written quote, with no pressure to decide on the spot.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="relative pl-6">
+            <div class="absolute -left-[37px] sm:-left-[45px] top-0 w-10 h-10 rounded-full bg-solarAmber text-deepNavy font-heading font-bold text-base flex items-center justify-center shadow-sm border-2 border-warmSand">
+              4
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-deepNavy mb-1">Installation.</h3>
+            <p class="text-slateGrey text-sm leading-relaxed">
+              Our team installs your panels, inverter and any batteries, then tests everything.
+            </p>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="relative pl-6">
+            <div class="absolute -left-[37px] sm:-left-[45px] top-0 w-10 h-10 rounded-full bg-solarAmber text-deepNavy font-heading font-bold text-base flex items-center justify-center shadow-sm border-2 border-warmSand">
+              5
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-deepNavy mb-1">Net-metering &amp; handover.</h3>
+            <p class="text-slateGrey text-sm leading-relaxed">
+              We help with net-metering paperwork and show you how to monitor your system.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. WHY US (White background) -->
+    <section id="why-us" class="py-20 md:py-24 bg-pureWhite border-y border-sandLine/40">
+      <div class="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Centred H2 -->
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-deepNavy tracking-tight">
+            Why Roshan Solar
+          </h2>
+        </div>
+
+        <!-- 3-column grid of 5 short feature items (no numbers or badges) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Item 1 -->
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 mt-1 w-6 h-6 rounded-full bg-solarAmber/15 flex items-center justify-center">
+              <svg class="w-4 h-4 text-burntAmber" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-base text-deepNavy mb-1">Built for Karachi conditions</h3>
+              <p class="text-slateGrey text-sm leading-relaxed">
+                We plan for heat, dust and coastal air when choosing equipment and mounting.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 mt-1 w-6 h-6 rounded-full bg-solarAmber/15 flex items-center justify-center">
+              <svg class="w-4 h-4 text-burntAmber" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-base text-deepNavy mb-1">Clear, written quotes</h3>
+              <p class="text-slateGrey text-sm leading-relaxed">
+                You see exactly what's included before you agree to anything.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 mt-1 w-6 h-6 rounded-full bg-solarAmber/15 flex items-center justify-center">
+              <svg class="w-4 h-4 text-burntAmber" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-base text-deepNavy mb-1">Warranty terms in writing</h3>
+              <p class="text-slateGrey text-sm leading-relaxed">
+                Equipment and workmanship warranty terms are explained in your quote, so you know what's covered.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 mt-1 w-6 h-6 rounded-full bg-solarAmber/15 flex items-center justify-center">
+              <svg class="w-4 h-4 text-burntAmber" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-base text-deepNavy mb-1">Paperwork handled</h3>
+              <p class="text-slateGrey text-sm leading-relaxed">
+                We guide you through net-metering applications from start to finish.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 mt-1 w-6 h-6 rounded-full bg-solarAmber/15 flex items-center justify-center">
+              <svg class="w-4 h-4 text-burntAmber" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-base text-deepNavy mb-1">Support after installation</h3>
+              <p class="text-slateGrey text-sm leading-relaxed">
+                Questions after handover? Email us and we'll help.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. FAQ (Warm Sand background) -->
+    <section id="faq" class="py-20 md:py-24 bg-warmSand">
+      <div class="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Centred H2 -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-deepNavy tracking-tight">
+            Frequently asked questions
+          </h2>
+        </div>
+
+        <!-- Narrow column (about 760px wide) of accordion items -->
+        <div class="max-w-[760px] mx-auto space-y-4">
+          
+          <!-- Accordion Item 1 (Expanded by default) -->
+          <div class="bg-pureWhite rounded-xl border border-sandLine overflow-hidden shadow-softCard">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none" aria-expanded="true">
+              <span class="font-heading font-semibold text-base sm:text-lg text-deepNavy">
+                How much does a solar system cost?
+              </span>
+              <span class="faq-icon text-solarAmber flex-shrink-0 transition-transform duration-200 rotate-180">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-content px-6 pb-6 pt-1 text-slateGrey text-sm sm:text-base leading-relaxed border-t border-sandLine/30">
+              It depends on your roof, how much electricity you use, and whether you want batteries. After a rooftop visit we send a written quote. Email us to get started.
+            </div>
+          </div>
+
+          <!-- Accordion Item 2 (Collapsed) -->
+          <div class="bg-pureWhite rounded-xl border border-sandLine overflow-hidden shadow-softCard">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none" aria-expanded="false">
+              <span class="font-heading font-semibold text-base sm:text-lg text-deepNavy">
+                Will solar work during load-shedding?
+              </span>
+              <span class="faq-icon text-solarAmber flex-shrink-0 transition-transform duration-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 pt-1 text-slateGrey text-sm sm:text-base leading-relaxed border-t border-sandLine/30">
+              A grid-tied system switches off during an outage for safety. To keep power on during load-shedding you need a hybrid system with battery backup. We'll explain which suits you.
+            </div>
+          </div>
+
+          <!-- Accordion Item 3 (Collapsed) -->
+          <div class="bg-pureWhite rounded-xl border border-sandLine overflow-hidden shadow-softCard">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none" aria-expanded="false">
+              <span class="font-heading font-semibold text-base sm:text-lg text-deepNavy">
+                What is net metering?
+              </span>
+              <span class="faq-icon text-solarAmber flex-shrink-0 transition-transform duration-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 pt-1 text-slateGrey text-sm sm:text-base leading-relaxed border-t border-sandLine/30">
+              Net metering lets you send extra solar electricity to the grid and receive credit for it on your bill. We help with the application.
+            </div>
+          </div>
+
+          <!-- Accordion Item 4 (Collapsed) -->
+          <div class="bg-pureWhite rounded-xl border border-sandLine overflow-hidden shadow-softCard">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none" aria-expanded="false">
+              <span class="font-heading font-semibold text-base sm:text-lg text-deepNavy">
+                How long does installation take?
+              </span>
+              <span class="faq-icon text-solarAmber flex-shrink-0 transition-transform duration-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 pt-1 text-slateGrey text-sm sm:text-base leading-relaxed border-t border-sandLine/30">
+              It depends on the size of the system and your roof. Your quote will include an expected timeline.
+            </div>
+          </div>
+
+          <!-- Accordion Item 5 (Collapsed) -->
+          <div class="bg-pureWhite rounded-xl border border-sandLine overflow-hidden shadow-softCard">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none" aria-expanded="false">
+              <span class="font-heading font-semibold text-base sm:text-lg text-deepNavy">
+                What about Karachi's dust?
+              </span>
+              <span class="faq-icon text-solarAmber flex-shrink-0 transition-transform duration-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 pt-1 text-slateGrey text-sm sm:text-base leading-relaxed border-t border-sandLine/30">
+              Dust reduces how much power panels produce, so regular cleaning matters. We offer cleaning and maintenance visits.
+            </div>
+          </div>
+
+          <!-- Accordion Item 6 (Collapsed) -->
+          <div class="bg-pureWhite rounded-xl border border-sandLine overflow-hidden shadow-softCard">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none" aria-expanded="false">
+              <span class="font-heading font-semibold text-base sm:text-lg text-deepNavy">
+                I rent my home or shop. Can I still go solar?
+              </span>
+              <span class="faq-icon text-solarAmber flex-shrink-0 transition-transform duration-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 pb-6 pt-1 text-slateGrey text-sm sm:text-base leading-relaxed border-t border-sandLine/30">
+              You'll need the property owner's permission. Email us and we can talk through your options.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT (White background, with a large centred card with subtle amber accent) -->
+    <section id="contact" class="py-20 md:py-24 bg-pureWhite border-t border-sandLine/40">
+      <div class="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Large Centred Card -->
+        <div class="max-w-3xl mx-auto bg-warmSand/60 rounded-2xl border-2 border-solarAmber/30 p-8 sm:p-12 md:p-16 text-center shadow-softCard relative overflow-hidden">
+          <!-- Subtle Amber Accent Graphic in top bar -->
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-solarAmber via-burntAmber to-solarAmber"></div>
+          
+          <h2 class="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-deepNavy mb-5 tracking-tight">
+            Let's talk about your rooftop
+          </h2>
+          <p class="text-charcoal/90 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-8">
+            Send us an email with your area, property type (home or business) and a rough idea of your monthly electricity bill. We'll reply to arrange a rooftop visit.
+          </p>
+
+          <!-- One large amber pill button with Deep Navy text -->
+          <div class="mb-4">
+            <a href="mailto:hello@roshansolar.example.com" class="inline-flex items-center justify-center px-8 sm:px-10 py-4 rounded-full bg-solarAmber text-deepNavy font-heading font-semibold text-base sm:text-lg hover:bg-burntAmber transition-all duration-200 shadow-md hover:shadow-lg active:scale-98">
+              Email hello@roshansolar.example.com
+            </a>
+          </div>
+
+          <!-- Small muted note below it -->
+          <p class="text-slateGrey text-xs sm:text-sm font-medium">
+            We reply by email.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER (Deep Navy background, Off-white text, amber links) -->
+  <footer class="bg-deepNavy text-offWhite py-12 md:py-16 border-t border-sandLine/20">
+    <div class="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-sandLine/15">
+        
+        <!-- Left: Company & Email info -->
+        <div class="flex flex-col items-center md:items-start gap-2 text-center md:text-left">
+          <p class="font-heading font-semibold text-base text-offWhite tracking-wide">
+            Roshan Rooftop Solar · Karachi, Pakistan
+          </p>
+          <p class="text-offWhite/80 text-sm">
+            Email: <a href="mailto:hello@roshansolar.example.com" class="text-solarAmber hover:underline focus:outline-none">hello@roshansolar.example.com</a>
+          </p>
+        </div>
+
+        <!-- Right: Back to top link -->
+        <div>
+          <a href="#hero" class="text-solarAmber hover:text-burntAmber font-medium text-sm inline-flex items-center gap-1.5 focus:outline-none transition-colors">
+            Back to top
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom: Copyright & Fictional note -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateGrey text-center sm:text-left">
+        <p>© 2026 Roshan Rooftop Solar</p>
+        <p class="text-offWhite/50">Roshan Rooftop Solar is a fictional company created for a learning project.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactivity Script for Hamburger menu & FAQ accordions -->
+  <script>
+    // Mobile navigation toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    const closeIcon = document.getElementById('close-icon');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => {
+      const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', !isExpanded);
+      mobileMenu.classList.toggle('hidden');
+      hamburgerIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // FAQ Accordion functionality
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling;
+        const icon = toggle.querySelector('.faq-icon');
+        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+
+        // Toggle state
+        toggle.setAttribute('aria-expanded', !isExpanded);
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+  </script>
+</body>
+</html>

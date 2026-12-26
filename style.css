@@ -1,0 +1,1001 @@
+/* ==========================================================================
+   Roshan Rooftop Solar — style.css
+   Pure CSS without frameworks or external build tools.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens & CSS Variables
+   -------------------------------------------------------------------------- */
+:root {
+  --color-deep-navy: #0F2A3D;
+  --color-solar-amber: #F5A623;
+  --color-burnt-amber: #D98E0F;
+  --color-warm-sand: #FFF8EE;
+  --color-pure-white: #FFFFFF;
+  --color-charcoal: #1E2A33;
+  --color-slate-grey: #5B6B76;
+  --color-sand-line: #E8DCC8;
+  --color-off-white: #F7F3EC;
+
+  --font-heading: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --max-width: 1120px;
+  --section-padding-desktop: 80px 24px;
+  --section-padding-mobile: 56px 16px;
+  --border-radius-card: 12px;
+  --border-radius-pill: 999px;
+
+  --shadow-card: 0 4px 16px rgba(15, 42, 61, 0.06);
+  --shadow-card-hover: 0 8px 24px rgba(15, 42, 61, 0.1);
+  --transition-normal: 0.2s ease-in-out;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Base Styles
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: var(--color-warm-sand);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--color-deep-navy);
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p {
+  color: var(--color-slate-grey);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-solar-amber);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: var(--border-radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition-normal);
+  border: 2px solid transparent;
+}
+
+/* Primary amber button: strictly Deep Navy text */
+.btn-primary {
+  background-color: var(--color-solar-amber);
+  color: var(--color-deep-navy);
+  border-color: var(--color-solar-amber);
+  box-shadow: 0 2px 8px rgba(245, 166, 35, 0.3);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-burnt-amber);
+  border-color: var(--color-burnt-amber);
+  color: var(--color-deep-navy);
+}
+
+/* Secondary outline button: off-white on navy background */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-off-white);
+  border-color: var(--color-sand-line);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-off-white);
+}
+
+.btn-lg {
+  padding: 14px 32px;
+  font-size: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. Sticky Header & Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-deep-navy);
+  color: var(--color-off-white);
+  border-bottom: 1px solid rgba(232, 220, 200, 0.2);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-off-white);
+  letter-spacing: -0.02em;
+}
+
+/* Amber sun circle drawn in CSS */
+.sun-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--color-solar-amber);
+  box-shadow: 0 0 10px rgba(245, 166, 35, 0.8);
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform var(--transition-normal);
+}
+
+.brand-logo:hover .sun-mark {
+  transform: scale(1.2);
+}
+
+.desktop-nav {
+  display: none;
+}
+
+.nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(247, 243, 236, 0.9);
+  transition: color var(--transition-normal);
+}
+
+.nav-link:hover {
+  color: var(--color-solar-amber);
+}
+
+.header-cta {
+  display: none;
+}
+
+/* Mobile Hamburger Toggle */
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid rgba(232, 220, 200, 0.3);
+  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  color: var(--color-off-white);
+  cursor: pointer;
+  padding: 6px;
+}
+
+.menu-toggle svg {
+  width: 24px;
+  height: 24px;
+}
+
+.menu-toggle .icon-close {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-open {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* Mobile Dropdown Menu */
+.mobile-nav-panel {
+  display: none;
+  background-color: var(--color-deep-navy);
+  border-top: 1px solid rgba(232, 220, 200, 0.15);
+  padding: 20px;
+}
+
+.mobile-nav-panel.is-open {
+  display: block;
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.mobile-nav-links .nav-link {
+  font-size: 1rem;
+  padding: 6px 0;
+  display: block;
+}
+
+.mobile-cta-wrapper .btn {
+  width: 100%;
+}
+
+@media (min-width: 860px) {
+  .header-inner {
+    height: 80px;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .header-cta {
+    display: block;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .mobile-nav-panel {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero Section
+   -------------------------------------------------------------------------- */
+.hero-section {
+  position: relative;
+  background-color: var(--color-deep-navy);
+  color: var(--color-off-white);
+  padding: var(--section-padding-mobile);
+  overflow: hidden;
+}
+
+/* Soft Amber Radial Glow in corner via CSS gradient */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(245, 166, 35, 0.28) 0%, rgba(15, 42, 61, 0) 70%);
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.hero-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content {
+  max-width: 640px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-solar-amber);
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  color: var(--color-off-white);
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  font-size: 1.0625rem;
+  color: rgba(247, 243, 236, 0.88);
+  line-height: 1.65;
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-graphic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-graphic svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+@media (min-width: 768px) {
+  .hero-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero-section {
+    padding: var(--section-padding-desktop);
+  }
+
+  .hero-grid {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero-content {
+    flex: 1 1 58%;
+  }
+
+  .hero-graphic {
+    flex: 1 1 42%;
+    justify-content: flex-end;
+  }
+
+  .hero-graphic svg {
+    max-width: 400px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. General Section Styling
+   -------------------------------------------------------------------------- */
+.section {
+  padding: var(--section-padding-mobile);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: var(--section-padding-desktop);
+  }
+}
+
+.section-warm-sand {
+  background-color: var(--color-warm-sand);
+}
+
+.section-white {
+  background-color: var(--color-pure-white);
+  border-top: 1px solid rgba(232, 220, 200, 0.6);
+  border-bottom: 1px solid rgba(232, 220, 200, 0.6);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 48px;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.section-subtitle {
+  font-size: 1.0625rem;
+  color: var(--color-slate-grey);
+}
+
+/* --------------------------------------------------------------------------
+   7. Cards & Why Solar Strip
+   -------------------------------------------------------------------------- */
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .cards-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.feature-card {
+  background-color: var(--color-pure-white);
+  border: 1px solid var(--color-sand-line);
+  border-radius: var(--border-radius-card);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background-color: var(--color-warm-sand);
+  border: 1px solid var(--color-sand-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--color-solar-amber);
+}
+
+.card-icon-box svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--color-solar-amber);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.card-text {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   8. Services Section
+   -------------------------------------------------------------------------- */
+.services-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.services-row-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.services-row-bottom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .services-row-top {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .services-row-bottom {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 740px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+.service-card {
+  background-color: rgba(255, 248, 238, 0.45);
+  border: 1px solid var(--color-sand-line);
+  border-radius: var(--border-radius-card);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-card);
+  transition: all var(--transition-normal);
+}
+
+.service-card:hover {
+  background-color: rgba(255, 248, 238, 0.8);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.service-card .card-icon-box {
+  background-color: var(--color-pure-white);
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+}
+
+.service-card .card-icon-box svg {
+  width: 22px;
+  height: 22px;
+}
+
+.service-card .card-title {
+  font-size: 1.125rem;
+  margin-bottom: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   9. How It Works Section
+   -------------------------------------------------------------------------- */
+/* Mobile / Tablet vertical timeline */
+.steps-timeline-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  position: relative;
+  padding-left: 28px;
+  margin-left: 14px;
+  border-left: 2px solid var(--color-sand-line);
+}
+
+.timeline-step-vertical {
+  position: relative;
+}
+
+.step-badge {
+  position: absolute;
+  left: -49px;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-solar-amber);
+  color: var(--color-deep-navy);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  border: 3px solid var(--color-warm-sand);
+}
+
+.timeline-step-vertical .step-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.timeline-step-vertical .step-desc {
+  font-size: 0.9375rem;
+}
+
+/* Desktop horizontal timeline */
+.steps-timeline-horizontal {
+  display: none;
+  position: relative;
+  margin-top: 20px;
+}
+
+.steps-timeline-horizontal::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 5%;
+  right: 5%;
+  height: 2px;
+  background-color: var(--color-sand-line);
+  z-index: 0;
+}
+
+.steps-grid-horizontal {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.timeline-step-horizontal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.timeline-step-horizontal .step-badge {
+  position: static;
+  width: 48px;
+  height: 48px;
+  font-size: 1.125rem;
+  margin-bottom: 20px;
+  border: 4px solid var(--color-warm-sand);
+}
+
+.timeline-step-horizontal .step-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.timeline-step-horizontal .step-desc {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 960px) {
+  .steps-timeline-vertical {
+    display: none;
+  }
+
+  .steps-timeline-horizontal {
+    display: block;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Why Us Section
+   -------------------------------------------------------------------------- */
+.why-us-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+@media (min-width: 640px) {
+  .why-us-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .why-us-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.why-us-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.check-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: rgba(245, 166, 35, 0.18);
+  color: var(--color-burnt-amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.check-badge svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--color-burnt-amber);
+  stroke-width: 2.5;
+}
+
+.why-us-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.why-us-text {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   11. FAQ Section (Native <details> / <summary>, No JS)
+   -------------------------------------------------------------------------- */
+.faq-container {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-item {
+  background-color: var(--color-pure-white);
+  border: 1px solid var(--color-sand-line);
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: border-color var(--transition-normal);
+}
+
+.faq-item[open] {
+  border-color: rgba(245, 166, 35, 0.5);
+}
+
+.faq-summary {
+  list-style: none;
+  padding: 20px 24px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-deep-navy);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  user-select: none;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-solar-amber);
+  flex-shrink: 0;
+  transition: transform var(--transition-normal);
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  padding: 4px 24px 22px 24px;
+  font-size: 0.9375rem;
+  color: var(--color-slate-grey);
+  line-height: 1.6;
+  border-top: 1px solid rgba(232, 220, 200, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   12. Contact Section
+   -------------------------------------------------------------------------- */
+.contact-card {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: rgba(255, 248, 238, 0.7);
+  border: 2px solid rgba(245, 166, 35, 0.35);
+  border-radius: 16px;
+  padding: 40px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .contact-card {
+    padding: 60px 48px;
+  }
+}
+
+.contact-card-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--color-solar-amber), var(--color-burnt-amber), var(--color-solar-amber));
+}
+
+.contact-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.contact-text {
+  font-size: 1.0625rem;
+  color: var(--color-charcoal);
+  max-width: 580px;
+  margin: 0 auto 32px auto;
+  line-height: 1.65;
+}
+
+.contact-cta-wrapper {
+  margin-bottom: 12px;
+}
+
+.contact-note {
+  font-size: 0.8125rem;
+  color: var(--color-slate-grey);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   13. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-deep-navy);
+  color: var(--color-off-white);
+  padding: 48px 20px;
+  border-top: 1px solid rgba(232, 220, 200, 0.2);
+}
+
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(232, 220, 200, 0.15);
+}
+
+.footer-info-line1 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-off-white);
+}
+
+.footer-info-line2 {
+  font-size: 0.875rem;
+  color: rgba(247, 243, 236, 0.85);
+  margin-top: 4px;
+}
+
+.footer-info-line2 a {
+  color: var(--color-solar-amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition-normal);
+}
+
+.footer-info-line2 a:hover {
+  color: var(--color-burnt-amber);
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-solar-amber);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color var(--transition-normal);
+}
+
+.back-to-top:hover {
+  color: var(--color-burnt-amber);
+}
+
+.back-to-top svg {
+  width: 16px;
+  height: 16px;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding-top: 28px;
+  font-size: 0.75rem;
+  color: rgba(247, 243, 236, 0.6);
+}
+
+@media (min-width: 768px) {
+  .footer-top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Mobile fixes
+   -------------------------------------------------------------------------- */
+/* Fix 1: contact email button fits on small phones */
+.contact-cta-wrapper .btn-lg {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+@media (max-width: 400px) {
+  .contact-card {
+    padding: 32px 16px;
+  }
+
+  .btn-lg {
+    padding: 14px 18px;
+  }
+
+  .contact-cta-wrapper .btn-lg {
+    font-size: 0.875rem;
+    overflow-wrap: normal;
+  }
+}
+
+/* Fix 2: more space between step badge and text (mobile timeline) */
+.timeline-step-vertical {
+  padding-left: 12px;
+}
+
+/* Fix 3: hide native FAQ marker in all browsers */
+.faq-summary {
+  list-style-type: none;
+}
+
+.faq-summary::marker {
+  content: "";
+}
