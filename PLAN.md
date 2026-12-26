@@ -81,6 +81,9 @@ Built with native `<details>`/`<summary>` (no JS).
 - Text: "Send us an email with your area, property type (home or business) and a rough idea of your monthly electricity bill. We'll reply to arrange a rooftop visit."
 - Button: **Email hello@roshansolar.example.com** → mailto with subject "Rooftop solar enquiry"
 - Small note under the button: "We reply by email."
+- Contact form (added in feature sprint): Name, Email, Message fields.
+  Button: "Send email". Opens the visitor's email app via mailto.
+  No phone field, no backend. Keep the existing email button below it.
 
 ### 3.9 Footer
 - Line 1: **Roshan Rooftop Solar** · Karachi, Pakistan

@@ -31,6 +31,7 @@
       <nav class="desktop-nav" aria-label="Main Navigation">
         <a href="#why-solar" class="nav-link">Why Solar</a>
         <a href="#services" class="nav-link">Services</a>
+        <a href="packages.html" class="nav-link">Packages</a>
         <a href="#how-it-works" class="nav-link">How It Works</a>
         <a href="#why-us" class="nav-link">Why Us</a>
         <a href="#faq" class="nav-link">FAQ</a>
@@ -71,6 +72,7 @@
       <nav class="mobile-nav-links" aria-label="Mobile Navigation">
         <a href="#why-solar" class="nav-link">Why Solar</a>
         <a href="#services" class="nav-link">Services</a>
+        <a href="packages.html" class="nav-link">Packages</a>
         <a href="#how-it-works" class="nav-link">How It Works</a>
         <a href="#why-us" class="nav-link">Why Us</a>
         <a href="#faq" class="nav-link">FAQ</a>
@@ -602,6 +604,25 @@
           <p class="contact-text">
             Send us an email with your area, property type (home or business) and a rough idea of your monthly electricity bill. We'll reply to arrange a rooftop visit.
           </p>
+          <form id="enquiry-form" novalidate>
+            <div class="form-group">
+              <label for="f-name">Your name</label>
+              <input type="text" id="f-name" name="name" required autocomplete="name">
+              <span class="field-error" id="f-name-error" role="alert" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email address</label>
+              <input type="email" id="f-email" name="email" required autocomplete="email">
+              <span class="field-error" id="f-email-error" role="alert" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="f-msg">Message</label>
+              <textarea id="f-msg" name="message" rows="5" required></textarea>
+              <span class="field-error" id="f-msg-error" role="alert" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Send email</button>
+          </form>
+
           <div class="contact-cta-wrapper">
             <a href="mailto:hello@roshansolar.example.com?subject=Rooftop%20solar%20enquiry" class="btn btn-primary btn-lg">
               Email hello@roshansolar.example.com
@@ -639,6 +660,35 @@
       </div>
     </div>
   </footer>
+
+  <!-- Contact form validation and mailto -->
+  <script>
+    (function () {
+      var form = document.getElementById('enquiry-form');
+      if (!form) return;
+      function err(id, msg) { document.getElementById(id).textContent = msg; }
+      function clear(id) { document.getElementById(id).textContent = ''; }
+      ['f-name', 'f-email', 'f-msg'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', function () { clear(id + '-error'); });
+      });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('f-name').value.trim();
+        var email = document.getElementById('f-email').value.trim();
+        var msg = document.getElementById('f-msg').value.trim();
+        var ok = true;
+        if (!name) { err('f-name-error', 'Please enter your name.'); ok = false; }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          err('f-email-error', 'Please enter a valid email address.'); ok = false;
+        }
+        if (msg.length < 10) { err('f-msg-error', 'Please enter a message of at least 10 characters.'); ok = false; }
+        if (!ok) { form.querySelector('[aria-live="polite"]:not(:empty)') && form.querySelector('.field-error:not(:empty)').previousElementSibling.focus(); return; }
+        window.location.href = 'mailto:hello@roshansolar.example.com'
+          + '?subject=' + encodeURIComponent('Rooftop solar enquiry from ' + name)
+          + '&body=' + encodeURIComponent(msg);
+      });
+    })();
+  </script>
 
   <!-- Small inline script for mobile menu toggle -->
   <script>
